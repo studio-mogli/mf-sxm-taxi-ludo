@@ -1,0 +1,292 @@
+/* ==========================================================================
+   LUDO TAXI SERVICES SXM — styles.css
+   Grand-Case Riviera Obsidian & Warm Limestone
+   Modular blocks numbered for clean, isolated edits.
+   ========================================================================== */
+
+/* ==========================================================================
+   BLOCK 1: DESIGN TOKENS & BASE LAYER
+   ========================================================================== */
+:root {
+  --obsidian: #0D1117;
+  --obsidian-elev: #151B25;
+  --obsidian-ink: #151922;
+  --limestone: #F8F6F1;
+  --sand: #EFECE4;
+  --hairline: #E4DFD4;
+  --slate: #57606F;
+  --gold: #C99A3B;
+  --gold-soft: #DFB969;
+  --gold-dark: #9E7524;
+  --cobalt: #1069A8;
+  --whatsapp: #17854B;
+  --whatsapp-hover: #126E3D;
+  --review-gold: #F5B301;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+section[id],
+footer[id] {
+  scroll-margin-top: 84px;
+}
+
+/* ==========================================================================
+   BLOCK 2: MEDIA PROTECTION & SCROLLBAR UTILITIES
+   ========================================================================== */
+.media-protected,
+.media-protected img {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ==========================================================================
+   BLOCK 3: HERO BACKDROP & NIGHT VAN FRAMING (360° FLIP)
+   ========================================================================== */
+.hero-backdrop-img {
+  background-image: url('img/st-martin-bay.jpg');
+  background-size: cover;
+  background-position: center 42%;
+  filter: saturate(1.06) contrast(1.04);
+}
+
+/* Right-top crop on img/van-night.jpg (a (3)) to hide bottom-left street sign */
+.img-night-van {
+  object-position: 82% 24%;
+  transform: scale(1.18);
+  transform-origin: right top;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .img-night-van {
+  transform: scale(1.22);
+}
+
+/* ==========================================================================
+   BLOCK 4: SCROLL REVEAL & LIVE STATUS PULSE
+   ========================================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes livePulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.84);
+  }
+}
+
+.animate-live-dot {
+  animation: livePulse 2s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   BLOCK 5: ROOT-LEVEL PORTAL OVERLAYS & PICKER SHEETS
+   ========================================================================== */
+#sm-overlay-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: rgba(13, 17, 23, 0.64);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.24s ease, visibility 0.24s ease;
+}
+
+#sm-overlay-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+}
+
+/* Mobile Bottom Sheet (< 768px) */
+.sm-portal-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  max-height: 85vh;
+  overflow-y: auto;
+  border-top-left-radius: 1.5rem;
+  border-top-right-radius: 1.5rem;
+  padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  transform: translateY(105%);
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.22s ease,
+    visibility 0.22s ease;
+  will-change: transform, opacity;
+}
+
+.sm-portal-sheet.is-open {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+}
+
+/* Desktop Centered Modal (>= 768px) */
+@media (min-width: 768px) {
+  .sm-portal-sheet {
+    top: 50%;
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    width: calc(100% - 2rem);
+    max-width: 440px;
+    max-height: 88vh;
+    border-radius: 1.15rem;
+    padding-bottom: 1.5rem;
+    transform: translate(-50%, -46%) scale(0.96);
+  }
+
+  .sm-portal-sheet.is-open {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* Active Picker Trigger State */
+.picker-trigger[aria-expanded="true"] {
+  border-color: var(--gold);
+  background-color: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(201, 154, 59, 0.24);
+}
+
+.picker-trigger[aria-expanded="true"] .picker-chevron {
+  transform: rotate(180deg);
+}
+
+/* ==========================================================================
+   BLOCK 6: STICKY MOBILE BAR SAFE AREA
+   ========================================================================== */
+.sticky-safe {
+  padding-bottom: calc(0.7rem + env(safe-area-inset-bottom, 0px));
+}
+
+/* ==========================================================================
+   BLOCK 7: "POWERED BY STUDIO MOGLI" FOOTER BADGE (SUBTLE DIAGONAL SHEEN)
+   ========================================================================== */
+.mogli-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0.42rem 0.92rem;
+  border-radius: 9999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: rgba(248, 246, 241, 0.78);
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.mogli-badge::after {
+  content: "";
+  position: absolute;
+  top: -40%;
+  left: -65%;
+  width: 45%;
+  height: 180%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.18) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: rotate(24deg);
+  animation: mogliSheen 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.mogli-badge:hover {
+  color: #FFFFFF;
+  border-color: rgba(201, 154, 59, 0.5);
+  background-color: rgba(255, 255, 255, 0.09);
+}
+
+.mogli-badge:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@keyframes mogliSheen {
+  0%, 72% {
+    left: -65%;
+    opacity: 0;
+  }
+  78% {
+    opacity: 1;
+  }
+  96% {
+    left: 135%;
+    opacity: 0.9;
+  }
+  100% {
+    left: 135%;
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   BLOCK 8: REDUCED MOTION ACCESSIBILITY
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .animate-live-dot,
+  .mogli-badge::after {
+    animation: none;
+  }
+
+  .mogli-badge::after {
+    opacity: 0;
+  }
+}
